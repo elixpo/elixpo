@@ -76,7 +76,7 @@
       "maintainer": "Elixpo",
       "related": { "family": "project", "slug": "crumb" },
       "images": [
-        { "src": "https://crumb.elixpo.com/og-image.png", "alt": "Crumb self-hosted autonomous agent harness and natural-language terminal" }
+        { "src": "https://crumb.elixpo.com/og-image.png", "alt": "Crumb autonomous agent harness and natural-language terminal" }
       ],
       "capabilities": ["Native Rust agent loop", "Normal Bash, Zsh, and PowerShell commands", "Permission-bound tools and sessions", "Pollinations model intelligence", "Checksums, SBOMs, Sigstore bundles, and build provenance"]
     }
