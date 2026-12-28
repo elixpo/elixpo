@@ -54,9 +54,9 @@ const routes = [
     icon: GraduationCap,
     label: "Google Summer of Code",
     title: "GSoC 2027 at Elixpo",
-    text: "Elixpo is applying to be a mentoring organisation for Google Summer of Code 2027. Read the project ideas and the warm-up tasks.",
+    text: "Elixpo is applying to be a mentoring organisation for Google Summer of Code 2027. If selected, we plan to support two contributors, each with a primary and a backup mentor. Explore the ideas and our mentoring record.",
     href: organization.urls.gsoc.url,
-    action: "Read the ideas",
+    action: "Explore the programme",
   },
   {
     icon: UserRound,
