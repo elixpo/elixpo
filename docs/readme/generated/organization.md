@@ -17,7 +17,7 @@
   <a href="https://packages.elixpo.com">Packages</a>
 </p>
 
-<!-- BEGIN ELIXPO SHARED · sha256:f81151a808483ac4fbed3c762bb33a1c3d40b8d6b29f7f1ed687dd288f4349b1 · generated from elixpo/elixpo -->
+<!-- BEGIN ELIXPO SHARED · sha256:62c4f07823ffa45775d6fe8597ed00d97a11ab1f088cc8afaae42760bd57d842 · generated from elixpo/elixpo -->
 
 ## What Elixpo is
 
@@ -31,6 +31,25 @@ Projects come to Elixpo to ship their next chapter—not archive their last one.
 Elixpo is not a SaaS portfolio, passive project directory, license authority,
 repository graveyard, or promise of permanent maintenance. Its services and
 infrastructure support public building and release work.
+
+## Google Summer of Code 2027
+
+Elixpo is applying to be a mentoring organisation for Google Summer of Code
+2027; Google decides which organisations participate. If selected, we plan to
+support two contributors, each with a primary and a backup mentor, on open-source
+projects. No proposed idea involves payments, pricing or paid features.
+
+Our maintainers prepared and reviewed outside contributions during
+Hacktoberfest in 2024 and 2025. In October 2025, the Chapter repository merged
+[47 labelled pull requests from 24 GitHub accounts](https://gsoc.elixpo.com/about/#community-and-mentoring-record).
+The earliest surviving project record is from 2023; Elixpo's GitHub
+organisation was created in 2024. [Read the evidence and mentoring history](https://gsoc.elixpo.com/about/).
+
+[Project ideas](https://gsoc.elixpo.com/ideas/) · [Mentors](https://gsoc.elixpo.com/mentors/) ·
+[How mentoring will work](https://gsoc.elixpo.com/operations/) ·
+[Contact](mailto:gsoc@elixpo.com)
+
+Google Summer of Code and the GSoC logo are trademarks of Google LLC.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/elixpo/elixpo/main/public/brand/diagrams/elixpo-ecosystem.svg" width="100%" alt="Elixpo connects open projects, research, and services through public Chapters that lead to releases and durable contribution records." />
@@ -142,15 +161,6 @@ The specialized sites must consume the shared schema or synchronize changes
 through reviewable pull requests. They do not maintain independent
 organization directories, silently change lifecycle status, or replace the
 owning repository as the source of technical evidence.
-
-## Google Summer of Code 2027
-
-Elixpo is applying to be a mentoring organisation for Google Summer of Code
-2027; the application has not been accepted, and Google has not yet announced
-the 2027 programme. Project ideas, mentors, and ways to get involved are at
-[gsoc.elixpo.com](https://gsoc.elixpo.com). Questions: [gsoc@elixpo.com](mailto:gsoc@elixpo.com).
-
-Google Summer of Code and the GSoC logo are trademarks of Google LLC.
 
 ## Participate
 
