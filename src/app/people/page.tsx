@@ -7,8 +7,8 @@ import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { Sparks } from "@/components/Sparks";
 
 export const metadata = createPageMetadata({
-  title: "People, maintainers, and contributors",
-  description: "Meet Elixpo's current team and explore evidence-backed contributor records with clear boundaries for roles, dates, corrections, and consent.",
+  title: "Maintainers, mentors, and contributors",
+  description: "Meet Elixpo's maintainers and mentors, with experience in GirlScript Summer of Code, OSCI, ESSOC, Hacktoberfest, and GDG on Campus.",
   path: "/people",
 });
 
@@ -41,7 +41,7 @@ export default function PeoplePage() {
     </header>
 
     <section className="lead-developers people-current-team section-wrap">
-      <div className="lead-developers-heading"><p className="eyebrow">Current organization team</p><h3>People with continuing responsibility in the public record.</h3><p>Role start dates are not inferred from first commits. Until a dated appointment record is available, each period is shown honestly as not publicly established.</p></div>
+      <div className="lead-developers-heading"><p className="eyebrow">Current organization team</p><h3>People with continuing responsibility in the public record.</h3><p>Role start dates are not inferred from first commits. Until a dated appointment record is available, each period is shown honestly as not publicly established. The team mentors contributors through Hacktoberfest, and founder Ayushman Bhattacharya has also mentored in GirlScript Summer of Code 2025, OSCI 2025, and ESSOC 2026, and organised GDG on Campus JIS University.</p></div>
       <div className="lead-developer-grid">
         {people.currentTeam.map((person, index) => <article key={person.handle} className={`lead-developer lead-developer-${index + 1}`}>
           <div className="lead-developer-art" aria-hidden="true"><span>{String(index + 1).padStart(2,"0")}</span><i/><i/><Image src={`https://github.com/${person.handle}.png`} alt="" width={128} height={128} unoptimized /></div>

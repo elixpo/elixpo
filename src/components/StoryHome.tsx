@@ -100,6 +100,7 @@ export function StoryHome() {
           <div className="statement-grid">
             <p><strong>A repository is the beginning.</strong> Publishing code does not automatically provide clear documentation, prepared contribution paths, accountable review, or a release that people can use and cite. Elixpo coordinates that work with project maintainers.</p>
             <p><strong>A Chapter gives the work a boundary.</strong> Each Elixpo Chapter has a specific goal, named responsibilities, an expected release, and a permanent contribution record.</p>
+            <p><strong>Mentoring happens in the open.</strong> Our maintainers have mentored open-source contributors through Hacktoberfest since 2024, and Elixpo is <a href={organization.urls.gsoc.url}>applying to be a mentoring organisation for Google Summer of Code 2027</a>.</p>
           </div>
         </div>
         <div className="lead-developers">

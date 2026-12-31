@@ -4,8 +4,8 @@ import { createPageMetadata } from "@/lib/seo";
 import { Sparks } from "@/components/Sparks";
 
 export const metadata = createPageMetadata({
-  title: "Contribute to Elixpo",
-  description: "Choose an active Elixpo project, understand its contribution path, propose a Chapter, or discuss a Member Project with clear maintainer and release expectations.",
+  title: "Contribute to open source with maintainer review",
+  description: "Start contributing to open source with Elixpo: pick an active project, learn how it takes contributions, and get your pull requests reviewed by maintainers.",
   path: "/contributing",
 });
 

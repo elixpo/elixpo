@@ -8,8 +8,8 @@ import people from "../../../content/people.json";
 import organization from "../../../content/organization.json";
 
 export const metadata = createPageMetadata({
-  title: "Elixpo community and public discussions",
-  description: "Follow current Elixpo discussions, meet evidence-recognized contributors, and find the public routes for project work, research, questions, and Chapter proposals.",
+  title: "Open-source community, mentoring, and discussions",
+  description: "Meet Elixpo's open-source contributors and mentors, follow public discussions, and find ways to take part, from Hacktoberfest to our GSoC 2027 application.",
   path: "/community",
 });
 

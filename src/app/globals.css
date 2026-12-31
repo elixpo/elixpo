@@ -236,6 +236,7 @@ html[data-elixpo-festive="birthday"] .oreo-bubble::before { content: var(--ef-gr
 .statement-grid { display: grid; grid-template-columns: 1fr; gap: 0; align-content: end; color: var(--muted); line-height: 1.7; border-top: 1px solid var(--line); }
 .statement-grid p { margin: 0; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
 .statement-grid strong { display: block; margin-bottom: .45rem; color: var(--ink); font-size: .88rem; }
+.statement-grid a { color: var(--leaf); font-weight: 650; }
 .lead-developers { margin-top: clamp(5rem,9vw,8rem); padding-top: 2rem; border-top: 1px solid var(--line); }
 .lead-developers-heading { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.55fr); gap: 3rem; align-items: end; margin-bottom: 2.5rem; }
 .lead-developers-heading .eyebrow { grid-column: 1 / -1; margin-bottom: -2rem; }
