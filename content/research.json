@@ -204,6 +204,59 @@
         "cffUrl": null
       },
       "metadataCompleteness": "verified"
+    },
+    "plumlang": {
+      "slug": "plumlang",
+      "title": "Static Types, Fast Bytecode: Compile-Time Specialisation in a Reference-Counted Virtual Machine",
+      "abstract": "This paper asks how much bytecode-interpreter overhead a compiler can remove using static facts alone, without profiling, self-modifying bytecode, or a JIT, in a virtual machine that manages memory by reference counting with copy-on-write. Ten specialisations implemented in Plumlang cut retired instructions by 2.49x and make the interpreter 2.81x faster than its own baseline across eleven benchmarks. NaN-boxed values turn out no faster once instructions are typed, while saving up to 40% of memory.",
+      "authors": [
+        {
+          "name": "Ayushman Bhattacharya",
+          "affiliation": null
+        },
+        {
+          "name": "Anwesha Chakraborty",
+          "affiliation": null
+        }
+      ],
+      "researchStatus": "preprint",
+      "reviewStatus": "not-peer-reviewed",
+      "releasedAt": "2026-12-19",
+      "paperUrl": "https://arxiv.org/abs/2612.35530",
+      "doi": "10.48550/arXiv.2612.35530",
+      "technicalReportInstitution": null,
+      "technicalReportNumber": null,
+      "codeUrl": "https://github.com/plumlang/plumlang",
+      "artifacts": [
+        {
+          "kind": "evaluation",
+          "label": "Paper source, benchmarks, raw data, and measurement scripts",
+          "url": "https://github.com/plumlang/paper-static-types",
+          "license": null
+        }
+      ],
+      "liveDemos": [],
+      "licenses": [
+        {
+          "artifact": "paper",
+          "license": "CC BY 4.0",
+          "url": "https://arxiv.org/abs/2612.35530"
+        },
+        {
+          "artifact": "Plumlang compiler and virtual machine",
+          "license": "Apache-2.0",
+          "url": "https://github.com/plumlang/plumlang/blob/main/LICENSE"
+        }
+      ],
+      "reproducibility": {
+        "status": "documented",
+        "summary": "The public artifact repository holds the benchmark programs, per-stage build and measurement scripts, raw data, and the generators for the paper's tables. Elixpo has not recorded an independent reproduction."
+      },
+      "citation": {
+        "text": "Bhattacharya and Chakraborty. Static Types, Fast Bytecode: Compile-Time Specialisation in a Reference-Counted Virtual Machine. arXiv:2612.35530 (2026).",
+        "cffUrl": null
+      },
+      "metadataCompleteness": "verified"
     }
   }
 }

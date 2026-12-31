@@ -14,6 +14,8 @@ const featured = ["blogs", "lixsketch", "oreo", "oreolook", "kareixo", "lixrl"]
   .map((slug) => DIRECTORY_ENTRIES.find((entry) => entry.slug === slug))
   .filter((entry): entry is (typeof DIRECTORY_ENTRIES)[number] => Boolean(entry));
 const leadDevelopers = people.currentTeam;
+// Members of the elixpo GitHub organization plus the recorded current team; the elixpoo bot is left out.
+const teamMembers = [...leadDevelopers, ...people.researchContributors];
 const leadHandles = new Set(leadDevelopers.map((person) => person.handle.toLowerCase()));
 const featuredContributors = [...contributors.featured]
   .filter((person) => !leadHandles.has(person.handle.toLowerCase()))
@@ -101,9 +103,9 @@ export function StoryHome() {
           </div>
         </div>
         <div className="lead-developers">
-          <div className="lead-developers-heading"><p className="eyebrow">Lead developers</p><h3>The people responsible for Elixpo’s current technical direction.</h3><p>Lead status is shown separately from contributor recognition. These profiles describe ongoing responsibility rather than ranking leads against community contributors.</p></div>
+          <div className="lead-developers-heading"><p className="eyebrow">Elixpo team</p><h3>The people responsible for Elixpo’s current technical direction.</h3><p>These are the leads, core contributors, and researchers working on Elixpo. The team is shown separately from community contributor recognition, and the order is not a ranking.</p></div>
           <div className="lead-developer-grid">
-            {leadDevelopers.map((person, index) => <a href={`https://github.com/${person.handle}`} target="_blank" rel="noreferrer" key={person.handle} className={`lead-developer lead-developer-${index + 1}`}>
+            {teamMembers.map((person, index) => <a href={`https://github.com/${person.handle}`} target="_blank" rel="noreferrer" key={person.handle} className={`lead-developer lead-developer-${index + 1}`}>
               <div className="lead-developer-art" aria-hidden="true"><span>{String(index + 1).padStart(2,"0")}</span><i/><i/><Image src={`https://github.com/${person.handle}.png`} alt="" width={128} height={128} unoptimized /></div>
               <div className="lead-developer-copy"><p className="eyebrow">{person.role}</p><h4>{person.name}</h4><p>{person.summary}</p><b>@{person.handle} <ArrowUpRight size={14}/></b></div>
             </a>)}

@@ -29,6 +29,13 @@ const research = [...getDirectoryEntries("research")].sort((left, right) => {
   return (leftRank === -1 ? 99 : leftRank) - (rightRank === -1 ? 99 : rightRank);
 });
 const leadingResearch = leadingResearchSlugs.map((slug) => research.find((entry) => entry.slug === slug)).filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+const publications = RESEARCH_RECORDS.filter((record) => record.paperUrl && record.releasedAt).sort((left, right) => right.releasedAt!.localeCompare(left.releasedAt!));
+const publicationVenue = (record: (typeof publications)[number]) => {
+  const arxivId = record.paperUrl?.match(/arxiv\.org\/abs\/(.+)$/)?.[1];
+  if (arxivId) return `arXiv:${arxivId}`;
+  if ("journalTitle" in record && record.journalTitle) return `${record.journalTitle} ${record.volume}(${record.issue})`;
+  return "doi" in record && record.doi ? `doi:${record.doi}` : "Technical report";
+};
 const researchByAuthor = new Map<string, { slug: string; title: string; path: string }[]>();
 for (const record of RESEARCH_RECORDS) for (const author of record.authors) researchByAuthor.set(author.name, [...(researchByAuthor.get(author.name) ?? []), { slug: record.slug, title: record.title, path: researchRecordPath(record) }]);
 const teamResearchers = people.currentTeam.flatMap((person) => {
@@ -88,6 +95,20 @@ export default function ResearchPage() {
       </div>
       <div className="research-hero-note"><strong>{research.length}</strong><span>documented research records</span></div>
     </header>
+
+    <section className="publications section-wrap" aria-labelledby="publications">
+      <div className="section-heading split"><Sparks stars={4} />
+        <div><p className="eyebrow">Publications</p><h2 id="publications">Papers and preprints.</h2></div>
+        <p>Every paper with a public Elixpo research record, newest first. Preprints have not been peer reviewed.</p>
+      </div>
+      <ol className="publication-list">
+        {publications.map((record) => <li key={record.slug}>
+          <time dateTime={record.releasedAt!}>{record.releasedAt!.slice(0, 4)}</time>
+          <div><h3><a href={record.paperUrl!} target="_blank" rel="noreferrer">{record.title}</a></h3><p>{record.authors.map((author) => author.name).join(", ")}</p><p className="publication-venue">{publicationVenue(record)}</p></div>
+          <div className="publication-links"><a href={record.paperUrl!} target="_blank" rel="noreferrer">Read paper <ArrowUpRight size={13}/></a><Link href={researchRecordPath(record)}>Project record <ArrowRight size={13}/></Link>{record.citation && <a href={`/research/${record.slug}/citation.bib`}>BibTeX <ArrowUpRight size={13}/></a>}</div>
+        </li>)}
+      </ol>
+    </section>
 
     <section className="leading-research section-wrap" aria-labelledby="leading-research">
       <div className="section-heading split"><Sparks stars={4} />
