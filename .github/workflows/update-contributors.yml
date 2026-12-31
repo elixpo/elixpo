@@ -35,5 +35,5 @@ jobs:
         env:
           AGENT_TOKEN: ${{ secrets.ELIXPOO_GITHUB_AGENTIC_TOKEN }}
           TARGET_REPO: ${{ github.repository }}
-          CONTRIB_SOURCE_REPO: elixpo/elixpo_chapter
+          CONTRIB_SOURCE_REPO: elixpo/elixpo_chapter,elixpo/crumb.elixpo,elixpo/falera,elixpo/blogs.elixpo,elixpo/sketch.elixpo
         run: python .github/scripts/update_contributors.py

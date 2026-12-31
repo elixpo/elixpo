@@ -11,7 +11,9 @@ build-time fallback.
 Environment:
     AGENT_TOKEN          GitHub token for @elixpoo (secret: ELIXPOO_GITHUB_AGENTIC_TOKEN)
     TARGET_REPO          Repo to commit into          (default: github.repository)
-    CONTRIB_SOURCE_REPO  Repo to read contributors from (default: elixpo/elixpo_chapter)
+    CONTRIB_SOURCE_REPO  Comma-separated repos to read contributors from
+                         (default: elixpo/elixpo_chapter). Contributions are summed
+                         across them, and the roster is ordered by that total.
 """
 
 from __future__ import annotations
@@ -27,6 +29,9 @@ from scripts._common import github_rest  # noqa: E402
 
 TARGET_REPO = os.environ.get("TARGET_REPO", os.environ.get("REPO", "elixpo/elixpo")).strip()
 SOURCE_REPO = os.environ.get("CONTRIB_SOURCE_REPO", "elixpo/elixpo_chapter").strip()
+SOURCE_REPOS = [r.strip() for r in SOURCE_REPO.split(",") if r.strip()]
+# Automation that shows up as a normal user account.
+EXCLUDED = {"elixpoo", "actions-user", "github-actions", "dependabot"}
 ARTIFACT_PATH = "src/data/contributors.json"
 FOUNDER = "Circuit-Overtime"
 
@@ -36,9 +41,9 @@ DEFAULT_SUBHEADLINE = (
 )
 
 
-def fetch_contributors(repo: str) -> list[str]:
-    """Return contributor logins for `repo`, most-active first, bots removed."""
-    logins: list[str] = []
+def fetch_contributors(repo: str) -> dict[str, int]:
+    """Return {login: contributions} for `repo`, bots and automation removed."""
+    counts: dict[str, int] = {}
     page = 1
     while True:
         path = f"/repos/{repo}/contributors?per_page=100&page={page}&anon=0"
@@ -48,15 +53,25 @@ def fetch_contributors(repo: str) -> list[str]:
         for c in batch:
             login = (c or {}).get("login")
             ctype = (c or {}).get("type", "User")
-            if not login:
+            if not login or ctype == "Bot" or login.endswith("[bot]") or login.lower() in EXCLUDED:
                 continue
-            if ctype == "Bot" or login.endswith("[bot]"):
-                continue
-            logins.append(login)
+            counts[login] = counts.get(login, 0) + int((c or {}).get("contributions") or 0)
         if len(batch) < 100:
             break
         page += 1
-    return logins
+    return counts
+
+
+def merge_counts(per_repo: list[dict[str, int]]) -> dict[str, int]:
+    """Sum contributions per login across repos (case-insensitive; first spelling wins)."""
+    total: dict[str, int] = {}
+    spelling: dict[str, str] = {}
+    for counts in per_repo:
+        for login, n in counts.items():
+            key = login.lower()
+            spelling.setdefault(key, login)
+            total[spelling[key]] = total.get(spelling[key], 0) + n
+    return total
 
 
 def order_logins(logins: list[str]) -> list[str]:
@@ -101,8 +116,12 @@ def main() -> int:
         print("[error] TARGET_REPO and CONTRIB_SOURCE_REPO must be set", file=sys.stderr)
         return 1
 
-    print(f"Fetching contributors from {SOURCE_REPO} …")
-    logins = order_logins(fetch_contributors(SOURCE_REPO))
+    per_repo = []
+    for repo in SOURCE_REPOS:
+        print(f"Fetching contributors from {repo} …")
+        per_repo.append(fetch_contributors(repo))
+    counts = merge_counts(per_repo)
+    logins = order_logins(sorted(counts, key=lambda login: (-counts[login], login.lower())))
     print(f"  → {len(logins)} contributors after filtering")
     if len(logins) <= 1:
         print("[error] refusing to write an empty/near-empty roster", file=sys.stderr)
@@ -114,17 +133,19 @@ def main() -> int:
         "subheadline": existing.get("subheadline", DEFAULT_SUBHEADLINE),
         "source": SOURCE_REPO,
         "contributors": logins,
+        "contributions": {login: counts.get(login, 0) for login in logins},
     }
     new_content = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
     # Skip the commit when nothing meaningful changed (ignore key order).
-    if existing.get("contributors") == logins and existing.get("source") == SOURCE_REPO:
+    if (existing.get("contributors") == logins and existing.get("source") == SOURCE_REPO
+            and existing.get("contributions") == payload["contributions"]):
         print("No contributor changes - skipping commit.")
         return 0
 
     body = {
         "message": "chore(contributors): refresh roster from "
-        f"{SOURCE_REPO} [skip ci]",
+        f"{', '.join(SOURCE_REPOS)} [skip ci]",
         "content": base64.b64encode(new_content.encode()).decode(),
         "branch": "main",
         "committer": {"name": "elixpoo", "email": "elixpoo@users.noreply.github.com"},
