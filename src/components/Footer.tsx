@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import organization from "../../content/organization.json";
+import { CopyrightYear } from "./CopyrightYear";
 
 const work = [{ label: "Projects", href: "/projects" }, { label: "Research", href: "/research" }, { label: "Services", href: "/services" }, { label: "Developer packages", href: "/packages" }, { label: "Linux package hub", href: "https://packages.elixpo.com" }];
 const commons = [{ label: "About the foundry", href: "/about" }, { label: "Contributors", href: "/contributors" }, { label: "Recognition records", href: "/recognition" }, { label: "History", href: "/history" }, { label: "Contributing", href: "/contributing" }, { label: "Connect", href: "/connect" }, { label: "Discord", href: organization.urls.discord.url }, { label: "Google Summer of Code 2027", href: "https://gsoc.elixpo.com" }, { label: "Contact", href: "/contact" }];
@@ -24,7 +25,7 @@ export function Footer() {
         <div><h3>Commons</h3>{commons.map((item) => item.href.startsWith("http") ? <a key={item.href} href={item.href} target="_blank" rel="noreferrer">{item.label}</a> : <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>
         <div><h3>Standards</h3>{standards.map((item) => item.href.startsWith("http") ? <a key={item.href} href={item.href} target="_blank" rel="noreferrer">{item.label}</a> : <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>
       </div>
-      <div className="footer-meta"><span>© 2023–2026 Elixpo · Licenses vary by artifact · Registered MSME (Udyam) {organization.registration.number}</span><span>Registry verified 16 October 2026</span></div>
+      <div className="footer-meta"><span>© <CopyrightYear since={2023} /> Elixpo · Licenses vary by artifact · Registered MSME (Udyam) {organization.registration.number}</span><span>Registry verified 16 October 2026</span></div>
     </footer>
   );
 }
