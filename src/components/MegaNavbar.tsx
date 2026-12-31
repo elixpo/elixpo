@@ -22,7 +22,6 @@ const moreLinks = [
   { label: "Architecture", href: "/architecture" },
   { label: "Branding", href: "/branding" },
   { label: "Community", href: "/community" },
-  { label: "Mentoring", href: "/mentoring" },
   { label: "Connect", href: "/connect" },
   { label: "Recognition", href: "/recognition" },
   { label: "Licensing", href: "/licensing" },

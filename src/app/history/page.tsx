@@ -5,7 +5,7 @@ import { Sparks } from "@/components/Sparks";
 
 export const metadata = createPageMetadata({
   title: "Verified history of Elixpo",
-  description: "Follow Elixpo's evidence-backed history from its earliest surviving 2023 project through open research, Hacktoberfest, community work, and public releases.",
+  description: "Elixpo's history since 2023: open research, public releases, and mentoring through Hacktoberfest 2024 and 2025, where 47 pull requests merged in one month.",
   path: "/history",
 });
 

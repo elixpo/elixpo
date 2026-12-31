@@ -7,7 +7,7 @@ import organization from "../../../content/organization.json";
 
 export const metadata = createPageMetadata({
   title: "Connect with the Elixpo community",
-  description: "Join the Elixpo Discord, follow GitHub Discussions, find a first issue, and meet the people who build Elixpo's open-source projects in public.",
+  description: "Join the Elixpo Discord, find a first open-source issue, meet our mentors, and read about our application to Google Summer of Code 2027.",
   path: "/connect",
 });
 

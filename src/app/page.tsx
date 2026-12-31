@@ -3,7 +3,7 @@ import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
 import organization from "../../content/organization.json";
 
 export const metadata = createPageMetadata({
-  title: "Open-source projects, research, and public services",
+  title: "Open-source projects, mentoring, and research",
   description: "Elixpo is an open-source project foundry. Maintainers mentor contributors through real projects and Hacktoberfest, and are applying for GSoC 2027.",
   path: "/",
 });

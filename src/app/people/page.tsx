@@ -7,8 +7,8 @@ import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { Sparks } from "@/components/Sparks";
 
 export const metadata = createPageMetadata({
-  title: "People, maintainers, and contributors",
-  description: "Meet Elixpo's current team and explore evidence-backed contributor records with clear boundaries for roles, dates, corrections, and consent.",
+  title: "Maintainers, mentors, and contributors",
+  description: "Meet Elixpo's maintainers and mentors, with experience in GirlScript Summer of Code, OSCI, ESSOC, Hacktoberfest, and GDG on Campus.",
   path: "/people",
 });
 

@@ -5,7 +5,7 @@ import organization from "../../content/organization.json";
 import { CopyrightYear } from "./CopyrightYear";
 
 const work = [{ label: "Projects", href: "/projects" }, { label: "Research", href: "/research" }, { label: "Services", href: "/services" }, { label: "Developer packages", href: "/packages" }, { label: "Linux package hub", href: "https://packages.elixpo.com" }];
-const commons = [{ label: "About the foundry", href: "/about" }, { label: "Contributors", href: "/contributors" }, { label: "Recognition records", href: "/recognition" }, { label: "History", href: "/history" }, { label: "Contributing", href: "/contributing" }, { label: "Mentoring", href: "/mentoring" }, { label: "Connect", href: "/connect" }, { label: "Discord", href: organization.urls.discord.url }, { label: "Google Summer of Code 2027", href: "https://gsoc.elixpo.com" }, { label: "Contact", href: "/contact" }];
+const commons = [{ label: "About the foundry", href: "/about" }, { label: "Contributors", href: "/contributors" }, { label: "Recognition records", href: "/recognition" }, { label: "History", href: "/history" }, { label: "Contributing", href: "/contributing" }, { label: "Connect", href: "/connect" }, { label: "Discord", href: organization.urls.discord.url }, { label: "Google Summer of Code 2027", href: "https://gsoc.elixpo.com" }, { label: "Contact", href: "/contact" }];
 const standards = [{ label: "Branding", href: "/branding" }, { label: "Architecture", href: "/architecture" }, { label: "Event partnerships", href: "/partnerships" }, { label: "Licensing", href: "/licensing" }, { label: "Code of conduct", href: "/code-of-conduct" }, { label: "Terms of service", href: "/terms" }, { label: "Privacy", href: "/privacy" }];
 
 export function Footer() {
